@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cinemeo — Thư viện &amp; gợi ý game, phim, series</title>
+  <meta name="description" content="Cinemeo là nơi bạn lưu giữ, theo dõi và khám phá game, phim, series trên mọi nền tảng." />
+  <link rel="icon" type="image/png" href="img/brand/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#/discover" data-nav>
+        <img class="brand__mark" src="img/brand/logo.png" alt="" width="34" height="34" />
+        <span class="brand__word brand-name">Cinemeo</span>
+      </a>
+
+      <nav class="rail__nav" aria-label="Điều hướng chính">
+        <a class="navitem" href="#/discover" data-nav data-route="discover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8L4.2 11 10 9z"/></svg>
+          <span>Khám phá</span>
+        </a>
+        <a class="navitem" href="#/library" data-nav data-route="library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h3.2v15H5zM10.4 4.5h3.2v15h-3.2zM15.8 5.2l3-.8 3.1 14.3-3 .8z"/></svg>
+          <span>Thư viện</span>
+          <em class="navitem__count" id="nav-library-count">0</em>
+        </a>
+        <a class="navitem" href="#/foryou" data-nav data-route="foryou">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6.4 6.4 0 0 0-3.6 11.7c.5.4.8 1 .8 1.6v.4h5.6v-.4c0-.6.3-1.2.8-1.6A6.4 6.4 0 0 0 12 3zM9.6 19h4.8M10.6 21h2.8"/></svg>
+          <span>Dành cho bạn</span>
+        </a>
+        <a class="navitem" href="#/insights" data-nav data-route="insights">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5V12M9.8 19.5V6.5M15.2 19.5v-9M20.5 19.5V9"/></svg>
+          <span>Thống kê</span>
+        </a>
+      </nav>
+
+      <div class="rail__panel">
+        <p class="rail__eyebrow">Đang chơi</p>
+        <div id="rail-now"></div>
+      </div>
+
+      <div class="rail__foot">
+        <button class="who who--button" id="account-button" type="button" data-action="account">
+          <span class="who__avatar" id="account-avatar">MA</span>
+          <span class="who__text"><b id="account-name">Minh Anh</b><i id="account-status">Thành viên từ 2021</i></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <header class="topbar">
+        <div class="topbar__head">
+          <p class="eyebrow" id="view-eyebrow">Khám phá</p>
+          <h1 id="view-title">Hôm nay xem gì?</h1>
+        </div>
+        <div class="topbar__tools">
+          <label class="search" for="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4 4"/></svg>
+            <input id="search" type="search" placeholder="Tìm game, phim, series…" autocomplete="off" />
+          </label>
+          <button class="keybtn" data-action="palette" aria-label="Mở bảng lệnh">
+            <span>Ctrl</span><span>K</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Chi tiết nội dung"></aside>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette__box" role="dialog" aria-modal="true" aria-label="Bảng lệnh">
+      <div class="palette__input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4 4"/></svg>
+        <input id="palette-input" type="text" placeholder="Tìm kiếm hoặc nhảy đến…" autocomplete="off" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="palette__list" id="palette-list"></div>
+      <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>↵</kbd> chọn</span></div>
+    </div>
+  </div>
+
+  <div class="account-modal" id="account-modal" hidden>
+    <div class="account-modal__box" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button class="account-modal__close" type="button" data-action="account-close" aria-label="Đóng">✕</button>
+      <div class="account-modal__brand">CINEMEO</div>
+      <h2 id="account-title">Đăng nhập tài khoản</h2>
+      <p class="account-modal__sub">Lưu và đồng bộ thú vui xem, chơi của bạn.</p>
+      <div class="account-tabs" id="account-tabs" role="tablist" aria-label="Chế độ tài khoản">
+        <button class="account-tab is-active" type="button" data-account-mode="login" role="tab">Đăng nhập</button>
+        <button class="account-tab" type="button" data-account-mode="register" role="tab">Đăng ký</button>
+      </div>
+      <form id="login-form" class="account-form">
+        <label id="register-name-field" hidden>
+          <span>Họ và tên</span>
+          <input class="textinput" id="register-name" type="text" placeholder="Tên hiển thị" autocomplete="name" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input class="textinput" id="login-email" type="email" placeholder="ban@example.com" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Mật khẩu</span>
+          <input class="textinput" id="login-password" type="password" placeholder="Ít nhất 6 ký tự" minlength="6" autocomplete="current-password" required />
+        </label>
+        <p class="account-error" id="account-error" role="alert" hidden></p>
+        <button class="btn btn--primary btn--full" id="account-submit" type="submit">Đăng nhập</button>
+      </form>
+      <button class="account-modal__logout" id="account-logout" type="button" hidden>Đăng xuất</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Trailer và ảnh giới thiệu">
+      <button class="lightbox__close" data-action="lightbox-close" aria-label="Đóng">✕</button>
+      <div class="lightbox__media" id="lightbox-media"></div>
+      <div class="lightbox__bar">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox__ctrls" id="lightbox-controls"></div>
+        <span class="lightbox__nav" id="lightbox-nav"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/covers.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
